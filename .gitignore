@@ -71,3 +71,4 @@ main.pdf
 #  Claude Code local config
 # ============================
 .claude/
+CLAUDE.md

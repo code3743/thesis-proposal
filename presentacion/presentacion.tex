@@ -1,0 +1,457 @@
+%Configuración del documento
+
+\documentclass{beamer}
+\usecolortheme[RGB={150,0,0}]{structure}
+\usetheme[height=7mm]{Rochester}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{ragged2e}
+\usepackage{colortbl}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{color}
+\usepackage[none]{hyphenat}
+\usepackage{tikz}
+\definecolor{naranja}{rgb}{1,0.5,0} % valores de las componentes roja, verde y azul (RGB)
+\definecolor{rojo}{rgb}{1,0,0}
+\definecolor{SteelBlue}{rgb}{0.3,0.5,0.7}
+
+\author{Jota Emilio López Ramírez \\ Esmeralda Rivas Guzmán}
+\title{Prototipo web para apoyar la enseñanza de fundamentos de interpretación y compilación de lenguajes de programación mediante lenguajes orientados por sintaxis}
+\institute{\textbf{Director: }Carlos Andrés Delgado Saavedra, Ing. \ \\ \ \\ Escuela de Ingeniería de Sistemas y Computación \\ Ingeniería de Sistemas \\ Universidad del Valle - Sede Tuluá}
+\date{2026}
+%Transparencia
+\setbeamercovered{transparent}
+
+%LOGO Univalle: se dibuja ENCIMA del contenido para que nunca quede tapado
+%por el fondo de los bloques, conservando su posición y tamaño originales.
+\pgfdeclareimage[height=1.4cm]{logo}{imagenes/univalle.png}
+\addtobeamertemplate{footline}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,inner sep=0pt]
+      at ([xshift=-0.35cm,yshift=0.45cm]current page.south east)
+      {\pgfuseimage{logo}};
+  \end{tikzpicture}%
+}
+
+%Para que en cada seccion aparezca la tabla de contenido
+\AtBeginSection[]{
+	\begin{frame}
+	\frametitle{Contenido}
+	\tableofcontents[current]
+\end{frame}
+}
+
+\addtobeamertemplate{navigation symbols}{}{%
+    \usebeamerfont{footline}%
+    \usebeamercolor[fg]{footline}%
+    \hspace{1em}%
+    \insertframenumber/\inserttotalframenumber
+}
+
+\begin{document}
+
+	\begin{frame}
+		\centering
+		\titlepage
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Contenido}
+		\tableofcontents
+	\end{frame}
+
+%==================================================================
+	\section{Descripción del problema}
+%==================================================================
+	\begin{frame}
+ 		\frametitle{Descripción del problema}
+ 		\begin{block}{\vspace*{-2ex}}
+        \justifying \sloppy
+        \begin{itemize}
+            \item \justifying \sloppy La interpretación y compilación de lenguajes es un eje central de la formación en Ingeniería de Sistemas, con conceptos abstractos, densos y difíciles de conectar con la práctica.
+             \item \justifying \sloppy En la asignatura FLP de Univalle Tuluá, los estudiantes deben visualizar procesos internos que no son evidentes a partir del código fuente (análisis léxico y sintáctico, AST, ambientes de ejecución, alcance léxico, clausuras).
+             \item \justifying \sloppy El entorno de trabajo (Racket y EOPL) añade carga cognitiva: su sintaxis de prefijo y los paréntesis desvían la atención hacia los errores sintácticos en lugar de la semántica.
+             \item \justifying \sloppy La asignatura carece de recursos interactivos que permitan explorar estos procesos de forma autónoma.
+        \end{itemize}
+        \end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Descripción del problema}
+ 		\begin{block}{Evidencia del diagnóstico (encuesta a 36 estudiantes de FLP)}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy \textbf{77.8\,\%} reportó dificultades para comprender conceptos abstractos (entornos, estado, secuenciación).
+ 		        \item \justifying \sloppy Solo \textbf{19.4\,\%} se siente preparado para aplicar los conceptos en otros cursos o proyectos.
+ 		        \item \justifying \sloppy \textbf{94.5\,\%} considera que recursos adicionales (laboratorios interactivos, herramientas de visualización) habrían mejorado su aprendizaje.
+ 		    \end{itemize}
+ 		\end{block}
+ 		\vspace{-0.2cm}
+ 		\begin{figure}[H]
+ 		    \centering
+ 		    \includegraphics[width=0.62\linewidth]{imagenes/fig1.png}
+ 		    \vspace{-0.2cm}
+ 		    \caption{Resultados de la encuesta a estudiantes de FLP (n=36)}
+ 		\end{figure}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Formulación del problema}
+ 		\begin{block}{Pregunta de investigación}
+\justifying \sloppy ¿Cómo desarrollar un prototipo web que apoye la comprensión de los contenidos de la asignatura \textit{Fundamentos de Interpretación y Compilación de Lenguajes de Programación} (FLP) de la Universidad del Valle mediante la visualización de estructuras internas y el uso de lenguajes orientados por sintaxis?
+ 		\end{block}
+	\end{frame}
+
+%==================================================================
+	\section{Objetivos}
+%==================================================================
+	\begin{frame}
+ 		\frametitle{Objetivos}
+ 		\begin{block}{Objetivo General}
+ 		\justifying \sloppy Desarrollar un prototipo web que apoye la comprensión de los contenidos de la asignatura \textit{Fundamentos de Interpretación y Compilación de Lenguajes de Programación} (FLP) de la Universidad del Valle mediante la visualización de estructuras internas y el uso de lenguajes orientados por sintaxis.
+ 		\end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Objetivos}
+ 		\begin{block}{Objetivos específicos}
+ 		\begin{enumerate}
+ 			\item \justifying \sloppy Identificar las dificultades conceptuales que enfrentan los estudiantes de la asignatura, para orientar la selección de ejemplos, casos de uso y mecanismos de visualización.
+ 			\item \justifying \sloppy Caracterizar los fundamentos teóricos y técnicos relacionados con las gramáticas formales, el análisis sintáctico y la generación de árboles de sintaxis abstracta.
+ 			\item \justifying \sloppy Diseñar la arquitectura web y las interfaces de usuario, integrando estrategias de visualización que favorezcan la comprensión de las estructuras sintácticas.
+ 		\end{enumerate}
+ 		\end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Objetivos}
+ 		\begin{block}{Objetivos específicos}
+ 		\begin{enumerate}
+  			\setcounter{enumi}{3}
+ 			\item \justifying \sloppy Implementar un prototipo funcional que permita definir gramáticas, visualizar los árboles de sintaxis abstracta y los cambios en el estado durante la evaluación de los programas escritos por el usuario.
+ 			\item \justifying \sloppy Evaluar la usabilidad y la utilidad pedagógica percibida del prototipo mediante pruebas con estudiantes inscritos en la asignatura, contrastando los resultados con las limitaciones documentadas en la literatura.
+ 		\end{enumerate}
+ 		\end{block}
+	\end{frame}
+
+%==================================================================
+	\section{Desarrollo del proyecto}
+%==================================================================
+	\subsection{Diagnóstico de dificultades conceptuales}
+	\begin{frame}
+ 		\frametitle{Diagnóstico de dificultades conceptuales}
+ 		\small
+ 		\begin{block}{Enfoque mixto con triangulación de tres fuentes}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy \textbf{Encuesta a estudiantes:} 36 respuestas de quienes cursaron FLP en los últimos tres años. Siete ítems Likert y una pregunta abierta.
+ 		        \item \justifying \sloppy \textbf{Encuesta a docentes:} 5 profesores del programa que dictan asignaturas de programación.
+ 		        \item \justifying \sloppy \textbf{Revisión del microcurrículo:} documento oficial de FLP (código 750017C), estructurado en resultados de aprendizaje (R.A.) e indicadores de logro (IL).
+ 		    \end{itemize}
+ 		\end{block}
+ 		\begin{block}{Resultado}
+ 		\justifying \sloppy Selección justificada de los indicadores de logro, ejemplos y mecanismos de visualización que se priorizaron en el diseño del prototipo.
+ 		\end{block}
+	\end{frame}
+
+	\subsection{Marco teórico}
+	\begin{frame}
+ 		\frametitle{Marco teórico}
+ 		\small
+ 		\begin{block}{Fundamentos técnicos}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy Gramáticas formales y notación BNF.
+ 		        \item \justifying \sloppy Análisis léxico y sintáctico.
+ 		        \item \justifying \sloppy Árboles de sintaxis abstracta (AST) y ambientes de ejecución.
+ 		    \end{itemize}
+ 		\end{block}
+ 		\begin{block}{Teorías del aprendizaje}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy \textbf{Máquina nocional:} abstracción del computador que ejecuta los programas; su funcionamiento oculto genera modelos mentales incompletos.
+ 		        \item \justifying \sloppy \textbf{Carga cognitiva:} el entorno de trabajo introduce carga extrínseca que desplaza recursos de la comprensión de la semántica.
+ 		    \end{itemize}
+ 		\end{block}
+	\end{frame}
+
+	\subsection{Diseño del prototipo}
+	\begin{frame}
+ 		\frametitle{Diseño: arquitectura del sistema}
+ 		\begin{block}{Tres capas (infraestructura, servidor y cliente)}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy Arquitectura monolítica de servidor único (simplicidad operativa).
+ 		        \item \justifying \sloppy Ejecución de Racket aislada en subproceso con tiempo límite (aislamiento de código arbitrario).
+ 		        \item \justifying \sloppy Pipeline de transformación de gramática en el cliente (menor latencia percibida).
+ 		    \end{itemize}
+ 		\end{block}
+ 		\vspace{-0.2cm}
+ 		\begin{figure}[H]
+ 		    \centering
+ 		    \includegraphics[width=0.78\textwidth]{imagenes/arquitectura.png}
+ 		    \vspace{-0.2cm}
+ 		    \caption{Diagrama de arquitectura del sistema}
+ 		\end{figure}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Diseño: selección de tecnologías}
+ 		\small
+ 		\begin{block}{\vspace*{-2ex}}
+    \justifying \sloppy Criterios: curva de aprendizaje, documentación, viabilidad de implementación y compatibilidad.
+ 			\begin{itemize}
+    \item \textbf{Next.js, React, TypeScript:} base del cliente y del servidor de aplicación.
+    \item \textbf{Monaco Editor:} editor interactivo con regiones de código protegidas.
+    \item \textbf{Tailwind CSS:} capa de presentación.
+    \item \textbf{Racket (EOPL):} motor de evaluación, el mismo lenguaje de la asignatura.
+    \item \textbf{Docker:} reproducibilidad del entorno de ejecución.
+\end{itemize}
+        \end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Diseño: interfaz y estrategias de visualización}
+ 		\begin{block}{Interfaz multipanel en una sola pantalla}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy \textbf{AST:} árbol jerárquico interactivo; nodos diferenciados por categoría semántica, con expansión y colapso progresivo.
+ 		        \item \justifying \sloppy \textbf{Ambiente:} cadena de marcos enlazados que hace visible la relación entre ligadura y asignación.
+ 		        \item \justifying \sloppy \textbf{Paso a paso:} navegación por cada expresión de nivel superior evaluada.
+ 		        \item \justifying \sloppy \textbf{Consola:} cinco categorías de mensaje diferenciadas por color.
+ 		    \end{itemize}
+ 		\end{block}
+ 		\vspace{-0.2cm}
+ 		\begin{figure}[H]
+ 		    \centering
+ 		    \includegraphics[width=0.58\textwidth]{imagenes/wireframe-principal.png}
+ 		    \vspace{-0.2cm}
+ 		    \caption{Wireframe de la interfaz principal}
+ 		\end{figure}
+	\end{frame}
+
+	\subsection{Implementación: FLP Viewer}
+	\begin{frame}
+ 		\frametitle{Implementación: FLP Viewer}
+ 		\begin{block}{Prototipo funcional}
+ 		\justifying \sloppy El prototipo permite definir una gramática en notación BNF, visualizar el AST generado y seguir paso a paso la evolución del ambiente de ejecución, delegando la interpretación en Racket y EOPL.
+ 		\end{block}
+ 		\vspace{-0.2cm}
+ 		\begin{figure}[H]
+ 		    \centering
+ 		    \includegraphics[width=0.78\textwidth]{imagenes/cap-01-bienvenida.png}
+ 		    \vspace{-0.2cm}
+ 		    \caption{Pantalla de bienvenida del prototipo}
+ 		\end{figure}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Implementación: definición de la gramática}
+ 		\begin{figure}[H]
+ 		    \centering
+ 		    \includegraphics[width=0.82\textwidth]{imagenes/cap-05-modal-gramatica.png}
+ 		    \vspace{-0.2cm}
+ 		    \caption{Modal de definición de gramática en notación BNF}
+ 		\end{figure}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Implementación: visualización del AST y del ambiente}
+ 		\begin{figure}[H]
+ 		    \centering
+ 		    \includegraphics[width=0.82\textwidth]{imagenes/cap-07-eval-cierres.png}
+ 		    \vspace{-0.2cm}
+ 		    \caption{Visualización simultánea del AST y del ambiente de ejecución}
+ 		\end{figure}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Implementación: evaluación paso a paso}
+ 		\begin{figure}[H]
+ 		    \centering
+ 		    \includegraphics[width=0.82\textwidth]{imagenes/cap-08-paso-a-paso.png}
+ 		    \vspace{-0.2cm}
+ 		    \caption{Modo de evaluación paso a paso}
+ 		\end{figure}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Implementación: requisitos y calidad}
+ 		\begin{block}{\vspace*{-2ex}}
+ 			\begin{itemize}
+    \item \justifying \sloppy Ocho requisitos funcionales (IEEE 830) y cinco no funcionales (ISO/IEC 25010), derivados del diagnóstico y de los indicadores de logro.
+    \item \justifying \sloppy Verificación del cumplimiento de los requisitos funcionales definidos en el diseño.
+    \item \justifying \sloppy Evaluación de la calidad del software mediante análisis estático del código fuente.
+\end{itemize}
+        \end{block}
+	\end{frame}
+
+%==================================================================
+	\section{Evaluación}
+%==================================================================
+	\begin{frame}
+ 		\frametitle{Evaluación}
+ 		\small
+ 		\begin{block}{Estudio descriptivo con enfoque mixto}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy \textbf{Usabilidad:} cuestionario estandarizado System Usability Scale (SUS), 10 ítems.
+ 		        \item \justifying \sloppy \textbf{Utilidad pedagógica percibida:} cuestionario propio de 8 ítems, cada uno vinculado a un indicador de logro de la asignatura.
+ 		        \item \justifying \sloppy \textbf{Preguntas abiertas:} análisis temático de las respuestas de los estudiantes.
+ 		    \end{itemize}
+ 		\end{block}
+ 		\begin{block}{Población}
+ 		\justifying \sloppy \textbf{63 estudiantes} en tres sesiones presenciales (muestreo por conveniencia), tanto de quienes cursaban FLP como de quienes ya la habían cursado.
+ 		\end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Evaluación: usabilidad (SUS)}
+ 		\begin{block}{Resultado}
+ 		\justifying \sloppy Puntaje SUS promedio de \textbf{71.8} (IC 95\,\%: 68.3--75.3), superior al umbral de referencia de 68 y cercano al adjetivo \textit{Good} (71.4). Usabilidad buena pero heterogénea (DE = 14.1).
+ 		\end{block}
+ 		\vspace{-0.1cm}
+    \begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|>{\columncolor{white}\arraybackslash}m{6.2cm}|>{\columncolor{white}\centering\arraybackslash}m{3.2cm}|}
+        \hline
+        \textbf{Aspecto} & \textbf{\% de acuerdo} \\
+        \hline
+        Funciones bien integradas (ítem 5) & 84.1\,\% \\
+        \hline
+        Usaría el sistema con frecuencia (ítem 1) & 79.4\,\% \\
+        \hline
+        Fácil de usar (ítem 3) & 54.0\,\% \\
+        \hline
+        No necesitó aprender muchas cosas (ítem 10) & 44.4\,\% \\
+        \hline
+    \end{tabular}
+    \caption{Ítems destacados del SUS: fortalezas y puntos más débiles}
+    \end{table}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Evaluación: utilidad pedagógica percibida}
+ 		\begin{block}{Utilidad percibida muy alta (ítems P1--P7)}
+ 		\justifying \sloppy Entre \textbf{90.5\,\% y 93.7\,\%} de acuerdo, con medias entre 4.40 y 4.57 ($\alpha$ de Cronbach = 0.896).
+ 		\end{block}
+ 		\vspace{-0.1cm}
+    \begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|>{\columncolor{white}\arraybackslash}m{6.6cm}|>{\columncolor{white}\centering\arraybackslash}m{2.6cm}|}
+        \hline
+        \textbf{Ítem} & \textbf{\% de acuerdo} \\
+        \hline
+        P4. Complemento de Racket y EOPL & 93.7\,\% \\
+        \hline
+        P2. Ambiente: estado y ligaduras & 92.1\,\% \\
+        \hline
+        P5. Ejecución paso a paso & 92.1\,\% \\
+        \hline
+        P7. Recurso de apoyo para FLP & 92.1\,\% \\
+        \hline
+        P1. AST y relación BNF--jerarquía & 90.5\,\% \\
+        \hline
+        P3. Ligadura frente a asignación & 90.5\,\% \\
+        \hline
+    \end{tabular}
+    \caption{Utilidad pedagógica percibida por indicador}
+    \end{table}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Evaluación: resultados cualitativos}
+ 		\footnotesize
+ 		\begin{block}{Funcionalidades percibidas como más útiles}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy Visualización del \textbf{ambiente de ejecución} (22 menciones) y del \textbf{AST} (21 menciones). Varios estudiantes las asociaron con dificultades que ellos mismos habían experimentado.
+ 		    \end{itemize}
+ 		\end{block}
+ 		\begin{block}{Mejoras sugeridas}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy La más recurrente: orientación inicial (tutorial, guía para principiantes).
+ 		        \item \justifying \sloppy Ningún estudiante identificó un concepto que el prototipo dificultara o confundiera.
+ 		    \end{itemize}
+ 		\end{block}
+ 		\begin{block}{Ajustes aplicados tras la evaluación}
+ 		\justifying \sloppy Expansión a pantalla completa de los paneles del AST y del ambiente, y consola agrupada como REPL (entrada y salida juntas).
+ 		\end{block}
+	\end{frame}
+
+%==================================================================
+	\section{Conclusiones}
+%==================================================================
+	\begin{frame}
+ 		\frametitle{Conclusiones}
+ 		\small
+ 		\begin{block}{\vspace*{-2ex}}
+	\begin{itemize}
+	\item \justifying \sloppy Es viable apoyar la comprensión de los contenidos de FLP mediante un prototipo web que visualiza las estructuras internas del proceso de interpretación y que opera sobre el mismo lenguaje de la asignatura.
+	\item \justifying \sloppy El diagnóstico con 36 estudiantes y 5 docentes orientó la selección de los indicadores de logro, los ejemplos y los mecanismos de visualización del prototipo.
+	\end{itemize}
+		\end{block}
+		\vspace{-0.3cm}
+		\begin{block}{\vspace*{-2ex}}
+	\begin{itemize}
+	\item \justifying \sloppy FLP Viewer integra las tres funcionalidades núcleo previstas: definición de gramáticas, visualización del AST y seguimiento del ambiente de ejecución.
+	\end{itemize}
+		\end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Conclusiones}
+ 		\begin{block}{\vspace*{-2ex}}
+	\begin{itemize}
+		\item \justifying \sloppy La evaluación mostró una usabilidad buena (SUS = 71.8) y una utilidad pedagógica percibida muy alta, concentrada en la visualización del AST y del ambiente de ejecución.
+			\end{itemize}
+		\end{block}
+		\vspace{-0.3cm}
+		\begin{block}{\vspace*{-2ex}}
+	\begin{itemize}
+		\item \justifying \sloppy El prototipo fue percibido como el tipo de recurso que los estudiantes echaban de menos; su principal frente de mejora es la orientación inicial para empezar a usarlo.
+		\item \justifying \sloppy Las valoraciones corresponden a percepciones de los estudiantes y no a una medida directa de su aprendizaje.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+
+%==================================================================
+	\section{Trabajos futuros}
+%==================================================================
+	\begin{frame}
+ 		\frametitle{Trabajos futuros}
+ 		\footnotesize
+	\begin{block}{\vspace*{-2ex}}
+	\begin{itemize}
+	    \item \justifying \sloppy \textbf{Ejecución en el navegador:} portar el entorno de Racket y EOPL a WebAssembly para eliminar el cuello de botella computacional del servidor y habilitar el uso sin conexión.
+	\end{itemize}
+		\end{block}
+		\vspace{-0.3cm}
+		\begin{block}{\vspace*{-2ex}}
+	\begin{itemize}
+	    \item \justifying \sloppy \textbf{Orientación inicial del usuario:} diseñar y evaluar un recorrido guiado, un tutorial interactivo o un video introductorio que reduzca la curva de entrada.
+	\end{itemize}
+		\end{block}
+		\vspace{-0.3cm}
+		\begin{block}{\vspace*{-2ex}}
+	\begin{itemize}
+	    \item \justifying \sloppy \textbf{Evaluación del impacto en el aprendizaje:} estudio con medición previa y posterior, y de ser posible un grupo de comparación, para contrastar mejoras en la comprensión.
+	\end{itemize}
+		\end{block}
+	\end{frame}
+
+	\begin{frame}
+		\centering
+		\vfill
+		{\Large \textbf{\textcolor{structure}{¡Gracias!}}}\\ \ \\ \ \\
+		\normalsize Prototipo web para apoyar la enseñanza de FLP\\
+		mediante lenguajes orientados por sintaxis
+		\vfill
+	\end{frame}
+
+\end{document}
