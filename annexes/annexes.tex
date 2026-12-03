@@ -47,3 +47,14 @@ Este anexo documenta el instrumento aplicado durante la evaluación del prototip
 Este anexo contiene las respuestas completas y anónimas recolectadas mediante el instrumento de evaluación descrito en el Anexo~\ref{annex:eval-instrumento}, a partir de las cuales se obtuvieron los resultados reportados en el Capítulo~\ref{cap6}. Los datos se conservan en una hoja de cálculo disponible en el siguiente enlace:
 
 \noindent\url{https://docs.google.com/spreadsheets/d/12NMctheo8-fmxmrQ4V1g-2tQ0VK0qFoF/edit?usp=sharing&ouid=100083491416736884085&rtpof=true&sd=true}
+
+\chapter{Pruebas de carga del prototipo}
+\label{annex:stress}
+
+Este anexo documenta las pruebas de carga realizadas sobre el prototipo FLP Viewer para caracterizar su comportamiento ante la ejecución concurrente de programas, situación esperable en una sesión de clase o en una evaluación en vivo, y para sustentar la verificación del requisito de rendimiento (RNF-02) presentada en el Capítulo~\ref{cap5}. Dado que cada ejecución levanta un proceso de Racket independiente que expande los lenguajes \texttt{racket} y \texttt{eopl} desde cero, el servidor concentra todo el costo de cómputo. Para evaluar su efecto se empleó la herramienta k6 sobre el ejemplo más exigente de la biblioteca, reproduciendo dos escenarios, llegadas escalonadas y ráfagas de ejecuciones simultáneas, sobre configuraciones de 1, 2 y 4 vCPU acotadas mediante contenedores.
+
+Sin control de concurrencia, sobre la configuración de 1 vCPU, el percentil 95 de la latencia alcanzó 18.7 s y cerca del 67\,\% de las respuestas correspondían a ejecuciones que agotaban el límite interno de 15 s pero se devolvían con código HTTP 200, es decir, fallos no señalados como tales. La incorporación de una cola de ejecución que acota el número de procesos concurrentes a los recursos del servidor redujo ese percentil a 5.23 s y eliminó dichos fallos. En el escenario de ráfaga con 32 estudiantes simultáneos, la configuración de 4 vCPU completó todas las ejecuciones sin errores, con una latencia promedio de 5.9 s y un percentil 95 de 10.66 s, lo que fundamenta la recomendación de despliegue para una evaluación en vivo.
+
+El procedimiento detallado, los scripts de prueba y los resultados completos se encuentran en el repositorio del proyecto, en el commit \texttt{cc682f3}:
+
+\noindent\url{https://github.com/Esmeralda-RG/flp-viewer/blob/cc682f38e251ba4aa67e0f660012e2e4e7cdd3c7/STRESS-TEST-RESULTS.md}

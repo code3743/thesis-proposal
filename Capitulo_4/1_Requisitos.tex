@@ -2,7 +2,7 @@
 
 \subsection{Enfoque metodológico}
 
-La identificación y documentación de los requisitos del sistema se realizó siguiendo las directrices del estándar IEEE 830 \cite{ieee830} para la especificación de requisitos de software, adaptado al contexto educativo del proyecto. Los requisitos fueron derivados a partir de tres fuentes complementarias: en primer lugar, las dificultades conceptuales identificadas en el diagnóstico con estudiantes y docentes (Capítulo~\ref{cap3}); en segundo lugar, los indicadores de logro del microcurrículo de la asignatura (Tabla \ref{tabla:indicadores_logro_prototipo}); y en tercer lugar, las características de calidad de software definidas en la norma ISO/IEC 25010 \cite{iso25010}, que orientó la formulación de los requisitos no funcionales.
+La identificación y documentación de los requisitos del sistema se realizó siguiendo las directrices del estándar ISO/IEC/IEEE 29148 \cite{isoiec29148} para la ingeniería de requisitos, adaptado al contexto educativo del proyecto. Los requisitos fueron derivados a partir de tres fuentes complementarias: en primer lugar, las dificultades conceptuales identificadas en el diagnóstico con estudiantes y docentes (Capítulo~\ref{cap3}); en segundo lugar, los indicadores de logro del microcurrículo de la asignatura (Tabla \ref{tabla:indicadores_logro_prototipo}); y en tercer lugar, las características de calidad de software definidas en la norma ISO/IEC 25010 \cite{iso25010}, que orientó la formulación de los requisitos no funcionales.
 
 Cada requisito fue clasificado por prioridad (Alta, Media) en función de su relevancia para los objetivos de aprendizaje identificados y de su viabilidad de implementación en el alcance del proyecto. Los criterios de aceptación asociados a cada requisito fueron formulados de manera verificable, haciendo referencia al comportamiento concreto del sistema implementado. La especificación completa se encuentra en el Anexo \ref{annex:rf}.
 
@@ -61,8 +61,8 @@ Se definieron cinco requisitos no funcionales que establecen las condiciones de 
 \textbf{ID} & \textbf{Nombre} & \textbf{Descripción resumida} & \textbf{Prioridad} \\
 \hline
 RNF-01 & Usabilidad & La interfaz debe ser operada sin instrucción previa por estudiantes sin experiencia avanzada en compiladores. & Alta \\
-RNF-02 & Rendimiento & La generación del AST y la evaluación del programa deben completarse en menos de 5 segundos en condiciones normales. & Alta \\
-RNF-03 & Accesibilidad web & El sistema debe ejecutarse en navegadores modernos sin instalación adicional ni autenticación. & Alta \\
+RNF-02 & Rendimiento & La generación del AST y la evaluación del programa deben completarse en menos de 15 segundos en condiciones normales. & Alta \\
+RNF-03 & Portabilidad & El sistema debe ejecutarse en navegadores modernos sin instalación adicional ni autenticación. & Alta \\
 RNF-04 & Mantenibilidad & El código debe estar organizado en módulos independientes con separación explícita de tipos, lógica y presentación. & Media \\
 RNF-05 & Escalabilidad & La arquitectura debe permitir incorporar nuevos ejemplos, gramáticas o características sin afectar las funcionalidades existentes. & Media \\
 \hline
