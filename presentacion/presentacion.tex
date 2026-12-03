@@ -70,10 +70,10 @@
  		\begin{block}{\vspace*{-2ex}}
         \justifying \sloppy
         \begin{itemize}
-            \item \justifying \sloppy La interpretación y compilación de lenguajes es un eje central de la formación en Ingeniería de Sistemas, con conceptos abstractos, densos y difíciles de conectar con la práctica.
-             \item \justifying \sloppy En la asignatura FLP de Univalle Tuluá, los estudiantes deben visualizar procesos internos que no son evidentes a partir del código fuente (análisis léxico y sintáctico, AST, ambientes de ejecución, alcance léxico, clausuras).
-             \item \justifying \sloppy El entorno de trabajo (Racket y EOPL) añade carga cognitiva: su sintaxis de prefijo y los paréntesis desvían la atención hacia los errores sintácticos en lugar de la semántica.
-             \item \justifying \sloppy La asignatura carece de recursos interactivos que permitan explorar estos procesos de forma autónoma.
+            \item \justifying \sloppy Eje central de la formación en Ingeniería de Sistemas, con conceptos abstractos difíciles de conectar con la práctica.
+             \item \justifying \sloppy En FLP (Univalle Tuluá) hay que visualizar procesos internos no evidentes en el código: análisis léxico y sintáctico, AST, ambientes, alcance léxico y clausuras.
+             \item \justifying \sloppy Racket y EOPL añaden carga cognitiva: la sintaxis desvía la atención hacia los errores sintácticos, no hacia la semántica.
+             \item \justifying \sloppy La asignatura carece de recursos interactivos para explorarlos de forma autónoma.
         \end{itemize}
         \end{block}
 	\end{frame}
@@ -146,13 +146,13 @@
  		\begin{block}{Enfoque mixto con triangulación de tres fuentes}
  		    \vspace{-0.1cm}
  			\begin{itemize}
- 		        \item \justifying \sloppy \textbf{Encuesta a estudiantes:} 36 respuestas de quienes cursaron FLP en los últimos tres años. Siete ítems Likert y una pregunta abierta.
- 		        \item \justifying \sloppy \textbf{Encuesta a docentes:} 5 profesores del programa que dictan asignaturas de programación.
- 		        \item \justifying \sloppy \textbf{Revisión del microcurrículo:} documento oficial de FLP (código 750017C), estructurado en resultados de aprendizaje (R.A.) e indicadores de logro (IL).
+ 		        \item \justifying \sloppy \textbf{Encuesta a estudiantes:} 36 respuestas (siete ítems Likert y una pregunta abierta).
+ 		        \item \justifying \sloppy \textbf{Encuesta a docentes:} 5 profesores de asignaturas de programación.
+ 		        \item \justifying \sloppy \textbf{Microcurrículo:} documento oficial de FLP (750017C), con resultados de aprendizaje (R.A.) e indicadores de logro (IL).
  		    \end{itemize}
  		\end{block}
  		\begin{block}{Resultado}
- 		\justifying \sloppy Selección justificada de los indicadores de logro, ejemplos y mecanismos de visualización que se priorizaron en el diseño del prototipo.
+ 		\justifying \sloppy Selección justificada de los indicadores de logro, ejemplos y mecanismos de visualización priorizados en el diseño.
  		\end{block}
 	\end{frame}
 
@@ -171,8 +171,8 @@
  		\begin{block}{Teorías del aprendizaje}
  		    \vspace{-0.1cm}
  			\begin{itemize}
- 		        \item \justifying \sloppy \textbf{Máquina nocional:} abstracción del computador que ejecuta los programas; su funcionamiento oculto genera modelos mentales incompletos.
- 		        \item \justifying \sloppy \textbf{Carga cognitiva:} el entorno de trabajo introduce carga extrínseca que desplaza recursos de la comprensión de la semántica.
+ 		        \item \justifying \sloppy \textbf{Máquina nocional:} modelo del computador cuyo funcionamiento oculto produce modelos mentales incompletos.
+ 		        \item \justifying \sloppy \textbf{Carga cognitiva:} el entorno añade carga extrínseca que resta recursos a la comprensión de la semántica.
  		    \end{itemize}
  		\end{block}
 	\end{frame}
@@ -188,11 +188,13 @@
  		        \item \justifying \sloppy Pipeline de transformación de gramática en el cliente (menor latencia percibida).
  		    \end{itemize}
  		\end{block}
- 		\vspace{-0.2cm}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Diseño: arquitectura del sistema}
  		\begin{figure}[H]
  		    \centering
- 		    \includegraphics[width=0.78\textwidth]{imagenes/arquitectura.png}
- 		    \vspace{-0.2cm}
+ 		    \includegraphics[height=0.78\textheight]{imagenes/arquitectura.png}
  		    \caption{Diagrama de arquitectura del sistema}
  		\end{figure}
 	\end{frame}
@@ -217,8 +219,8 @@
  		\begin{block}{Interfaz multipanel en una sola pantalla}
  		    \vspace{-0.1cm}
  			\begin{itemize}
- 		        \item \justifying \sloppy \textbf{AST:} árbol jerárquico interactivo; nodos diferenciados por categoría semántica, con expansión y colapso progresivo.
- 		        \item \justifying \sloppy \textbf{Ambiente:} cadena de marcos enlazados que hace visible la relación entre ligadura y asignación.
+ 		        \item \justifying \sloppy \textbf{AST:} árbol jerárquico interactivo, con nodos por categoría semántica y colapso progresivo.
+ 		        \item \justifying \sloppy \textbf{Ambiente:} cadena de marcos que hace visible la relación entre ligadura y asignación.
  		        \item \justifying \sloppy \textbf{Paso a paso:} navegación por cada expresión de nivel superior evaluada.
  		        \item \justifying \sloppy \textbf{Consola:} cinco categorías de mensaje diferenciadas por color.
  		    \end{itemize}
@@ -226,7 +228,7 @@
  		\vspace{-0.2cm}
  		\begin{figure}[H]
  		    \centering
- 		    \includegraphics[width=0.58\textwidth]{imagenes/wireframe-principal.png}
+ 		    \includegraphics[width=0.54\textwidth]{imagenes/wireframe-principal.png}
  		    \vspace{-0.2cm}
  		    \caption{Wireframe de la interfaz principal}
  		\end{figure}
@@ -281,9 +283,9 @@
  		\frametitle{Implementación: requisitos y calidad}
  		\begin{block}{\vspace*{-2ex}}
  			\begin{itemize}
-    \item \justifying \sloppy Ocho requisitos funcionales (IEEE 830) y cinco no funcionales (ISO/IEC 25010), derivados del diagnóstico y de los indicadores de logro.
-    \item \justifying \sloppy Verificación del cumplimiento de los requisitos funcionales definidos en el diseño.
-    \item \justifying \sloppy Evaluación de la calidad del software mediante análisis estático del código fuente.
+    \item \justifying \sloppy Ocho requisitos funcionales (ISO/IEC/IEEE 29148) y cinco no funcionales (ISO/IEC 25010), derivados del diagnóstico y los indicadores de logro.
+    \item \justifying \sloppy Verificación de los requisitos funcionales y no funcionales.
+    \item \justifying \sloppy Evaluación de la calidad del software mediante análisis estático (SonarCloud).
 \end{itemize}
         \end{block}
 	\end{frame}
@@ -297,13 +299,13 @@
  		\begin{block}{Estudio descriptivo con enfoque mixto}
  		    \vspace{-0.1cm}
  			\begin{itemize}
- 		        \item \justifying \sloppy \textbf{Usabilidad:} cuestionario estandarizado System Usability Scale (SUS), 10 ítems.
- 		        \item \justifying \sloppy \textbf{Utilidad pedagógica percibida:} cuestionario propio de 8 ítems, cada uno vinculado a un indicador de logro de la asignatura.
- 		        \item \justifying \sloppy \textbf{Preguntas abiertas:} análisis temático de las respuestas de los estudiantes.
+ 		        \item \justifying \sloppy \textbf{Usabilidad:} cuestionario estandarizado SUS (10 ítems).
+ 		        \item \justifying \sloppy \textbf{Utilidad pedagógica percibida:} cuestionario propio de 8 ítems, uno por indicador de logro.
+ 		        \item \justifying \sloppy \textbf{Preguntas abiertas:} análisis temático de las respuestas.
  		    \end{itemize}
  		\end{block}
  		\begin{block}{Población}
- 		\justifying \sloppy \textbf{63 estudiantes} en tres sesiones presenciales (muestreo por conveniencia), tanto de quienes cursaban FLP como de quienes ya la habían cursado.
+ 		\justifying \sloppy \textbf{63 estudiantes} en tres sesiones presenciales (muestreo por conveniencia), que cursaban FLP o ya la habían cursado.
  		\end{block}
 	\end{frame}
 
@@ -366,21 +368,21 @@
 	\begin{frame}
  		\frametitle{Evaluación: resultados cualitativos}
  		\footnotesize
- 		\begin{block}{Funcionalidades percibidas como más útiles}
+ 		\begin{block}{Funcionalidades más útiles}
  		    \vspace{-0.1cm}
  			\begin{itemize}
- 		        \item \justifying \sloppy Visualización del \textbf{ambiente de ejecución} (22 menciones) y del \textbf{AST} (21 menciones). Varios estudiantes las asociaron con dificultades que ellos mismos habían experimentado.
+ 		        \item \justifying \sloppy Visualización del \textbf{ambiente} (22 menciones) y del \textbf{AST} (21), asociadas por varios estudiantes con dificultades propias.
  		    \end{itemize}
  		\end{block}
  		\begin{block}{Mejoras sugeridas}
  		    \vspace{-0.1cm}
  			\begin{itemize}
- 		        \item \justifying \sloppy La más recurrente: orientación inicial (tutorial, guía para principiantes).
- 		        \item \justifying \sloppy Ningún estudiante identificó un concepto que el prototipo dificultara o confundiera.
+ 		        \item \justifying \sloppy La más recurrente: orientación inicial (tutorial o guía para principiantes).
+ 		        \item \justifying \sloppy Ningún estudiante señaló un concepto que el prototipo dificultara.
  		    \end{itemize}
  		\end{block}
- 		\begin{block}{Ajustes aplicados tras la evaluación}
- 		\justifying \sloppy Expansión a pantalla completa de los paneles del AST y del ambiente, y consola agrupada como REPL (entrada y salida juntas).
+ 		\begin{block}{Ajustes tras la evaluación}
+ 		\justifying \sloppy Paneles de AST y ambiente a pantalla completa, y consola agrupada como REPL.
  		\end{block}
 	\end{frame}
 
