@@ -1,0 +1,72 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam componentStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 40
+
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam ArrowColor #303030
+skinparam ArrowFontColor #303030
+
+actor "Usuario" as usuario
+
+rectangle "Reverse proxy :80" as proxy
+
+rectangle "Infraestructura (Docker)" as infra {
+  rectangle "Servidor de aplicación :3000" as app {
+
+    rectangle "Capa de servidor" as servidor {
+      rectangle "Renderizado inicial\n+ datos estáticos" as render
+      rectangle "Punto de acceso\nde ejecución" as apirun
+    }
+
+    rectangle "Capa de cliente" as cliente {
+      rectangle "Orquestador\nde sesión" as orq
+      rectangle "Paneles de interfaz" as paneles {
+        rectangle "Barra de\nnavegación" as nav
+        rectangle "Panel de\nedición" as edicion
+        rectangle "Consola de\nresultados" as consola
+        rectangle "Visualizador\nde AST" as ast
+        rectangle "Panel de\nambiente" as ambiente
+        rectangle "Editor de\ngramática" as editorgram
+      }
+      rectangle "Pipeline de gramática" as pipeline {
+        rectangle "Análisis\nléxico BNF" as lex
+        rectangle "Análisis\nsintáctico BNF" as parse
+        rectangle "Generación de\narchivos Racket" as gen
+      }
+    }
+
+    rectangle "Motor de evaluación Racket" as motor {
+      rectangle "Ejecutor\nprincipal" as ejecutor
+      rectangle "Rastreador\nde pasos" as rastreador
+      rectangle "Analizador\nde salida" as analizador
+    }
+  }
+}
+
+usuario --> proxy : HTTP :80
+proxy --> orq : reenvío a :3000
+render --> orq : ejemplos y\nsecciones de ayuda
+orq --> apirun : archivos del editor\n+ expresión de prueba
+apirun --> orq : resultado estructurado\n/ pasos de evaluación
+apirun --> ejecutor : proceso Racket\ncon tiempo límite
+orq --> nav
+orq --> edicion
+orq --> consola
+orq --> ast
+orq --> ambiente
+orq --> editorgram
+editorgram --> lex : texto BNF
+lex --> parse
+parse --> gen
+gen --> orq : archivos Racket generados\n→ Panel de edición
+ejecutor ..> rastreador : require
+ejecutor ..> analizador : require
+
+@enduml

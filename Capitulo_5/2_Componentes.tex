@@ -18,25 +18,13 @@ La especificación léxica se define en un área de texto independiente del moda
 
 \subsection{Componente orquestador y paneles de la interfaz}
 
-La Figura \ref{fig:bienvenida} muestra el modal de bienvenida que se presenta al estudiante en el primer acceso. El modal ofrece un resumen de las acciones básicas y carga automáticamente el ejemplo \textit{Hola Mundo} como punto de partida.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{Capitulo_5/imagenes/cap-01-bienvenida.png}
-    \caption{Modal de bienvenida del prototipo FLP Viewer}
-    \scriptsize \textbf{Fuente:} Elaboración propia
-    \label{fig:bienvenida}
-\end{figure}
-
-\FloatBarrier
-
 El componente \texttt{Playground\allowbreak Layout} actúa como orquestador central de la interfaz. Mantiene el estado global de la sesión de trabajo e implementa las transiciones de estado definidas en el diseño: inicio y fin de ejecución, recepción de resultados, avance paso a paso y apertura de modales auxiliares.
 
 El estado que gestiona el orquestador comprende los archivos del editor (\texttt{files}), el árbol de sintaxis abstracta activo (\texttt{ast}), los marcos del ambiente de ejecución (\texttt{frames}), el historial de mensajes de la consola (\texttt{logs}), los indicadores de sesión activa y ejecución en curso, el modo de evaluación paso a paso (\texttt{stepMode}) y la cola de pasos pendientes (\texttt{pendingSteps}). Los cuatro paneles de visualización (\texttt{AST\allowbreak Viewer}, \texttt{Environment\allowbreak Panel}, \texttt{Console\allowbreak Output} y \texttt{Editor\allowbreak Panel}) son componentes React \cite{react} sin estado propio: reciben exclusivamente los datos necesarios para su renderizado a través de las propiedades que el orquestador les suministra.
 
 El modo de evaluación paso a paso opera mediante una cola de pasos (\texttt{pendingSteps}) que se inicializa con el resultado retornado por la API para cada expresión de nivel superior enviada por el estudiante. Cada vez que el usuario activa el control \textit{Next step}, el orquestador extrae el siguiente paso de la cola y actualiza de forma sincronizada el árbol AST, los marcos del ambiente y la salida de la consola, mostrando el resultado de la expresión correspondiente a ese paso de forma aislada, sin conservar las ligaduras de las expresiones anteriores, con la granularidad descrita en el Capítulo~\ref{cap4}.
 
-La Figura \ref{fig:paso-a-paso} ilustra la interfaz en modo paso a paso, con el botón de avance visible en la consola y el estado del AST y el ambiente correspondiente al paso activo.
+La Figura \ref{fig:paso-a-paso} ilustra el modo de evaluación paso a paso en la consola, donde el control de avance (\textit{Siguiente paso}) permite navegar entre las expresiones de nivel superior e indica el número de pasos pendientes.
 
 \begin{figure}[H]
     \centering
@@ -64,7 +52,7 @@ El modal de gramática (\texttt{Grammar\allowbreak Modal}) recibe las entradas d
 
 El componente \texttt{Editor\allowbreak Panel} utiliza Monaco Editor \cite{monaco} para la edición de código. Las líneas generadas automáticamente por el pipeline se marcan como de solo lectura mediante la API de rangos de Monaco, de modo que el estudiante solo puede editar las secciones correspondientes a la lógica de evaluación.
 
-Las Figuras~\ref{fig:interfaz-principal} y~\ref{fig:eval-cierres} documentan dos evaluaciones representativas sobre el ejemplo \textit{Intérprete EOPL (avanzado)}, seleccionadas por su correspondencia directa con los indicadores de logro IL~1.2.6 e IL~1.2.7, identificados en el Capítulo~\ref{cap3} como las fuentes de mayor dificultad conceptual del R.A.2 (Tabla~\ref{tabla:indicadores_logro_prototipo}). Dicho resultado concentra el 50.0\,\% del peso evaluativo de la asignatura, y el 77.8\,\% de los estudiantes encuestados reportó haber tenido dificultades con los conceptos asociados (entornos, estado y secuenciación) mientras cursaban la asignatura (P4, Tabla~\ref{tabla:encuesta_estudiantes}). Las evaluaciones cubren, de forma complementaria, los dos ejes semánticos que el diagnóstico identificó como prioritarios: el estado mutable con iteración, cuya comprensión exige distinguir entre ligadura y asignación destructiva (IL~1.2.7), y las funciones de orden superior con clausuras, cuya representación hace visible cómo el ambiente registra procedimientos como valores de primera clase almacenados junto a cualquier otra ligadura (IL~1.2.6) \cite{Friedman2008EPL}.
+Las Figuras~\ref{fig:interfaz-principal} y~\ref{fig:eval-cierres} documentan dos evaluaciones representativas sobre el ejemplo \textit{Intérprete EOPL (avanzado)}, seleccionadas por su correspondencia directa con los indicadores de logro IL~1.2.6 e IL~1.2.7, identificados en el Capítulo~\ref{cap3} como las fuentes de mayor dificultad conceptual del R.A.2 (Tabla~\ref{tabla:indicadores_logro_prototipo}). Dicho resultado concentra el 50.0\,\% del peso evaluativo de la asignatura, y el 77.8\,\% de los estudiantes encuestados reportó haber tenido dificultades con los conceptos asociados (entornos, estado y secuenciación) mientras cursaban la asignatura (P4, Tabla~\ref{tabla:encuesta_estudiantes}). Las evaluaciones cubren, de forma complementaria, los dos ejes semánticos que el diagnóstico identificó como prioritarios: el estado mutable con iteración, cuya comprensión exige distinguir entre ligadura y asignación destructiva (IL~1.2.7), y la recursión sobre funciones, cuya representación hace visible cómo cada llamada extiende el ambiente con un nuevo marco y mantiene la función definida como valor invocable a lo largo de la cadena (IL~1.2.6) \cite{Friedman2008EPL}.
 
 La Figura \ref{fig:interfaz-principal} evalúa la expresión \texttt{var x = 0 in begin for i from 0 until 10 by 1 do set x = (x + i); x end}, que acumula la suma de 0 a 9 mediante un bucle con asignación destructiva. El panel de ambiente muestra la cadena \texttt{empty-env} $\to$ \texttt{init-env} $\to$ \texttt{x}, donde el marco final refleja el valor de \texttt{x} tras la última iteración del bucle. Este caso documenta que la instrumentación captura correctamente la evolución del estado mutable a lo largo de la ejecución.
 
@@ -78,12 +66,12 @@ La Figura \ref{fig:interfaz-principal} evalúa la expresión \texttt{var x = 0 i
 
 \FloatBarrier
 
-La Figura \ref{fig:eval-cierres} evalúa la expresión \texttt{var f = func(x) if (x == 0) \{ 0 else (x + call f((x - 1))) \} in call f(10)}, que define una función recursiva \texttt{f} y la aplica sobre 10, obteniendo la suma triangular 55. A diferencia del caso anterior, el marco final del ambiente contiene la ligadura \texttt{f} cuyo valor es una clausura, lo que permite al estudiante observar que en el modelo de EOPL las funciones son valores de primera clase almacenados en el ambiente como cualquier otra ligadura \cite{Friedman2008EPL}. La presencia de la clausura en el panel de ambiente distingue esta visualización de la anterior y justifica su inclusión como caso complementario.
+La Figura \ref{fig:eval-cierres} corresponde a una función recursiva, definida mediante la construcción \texttt{var f = func(x) \{\ldots\}} y aplicada sobre sí misma hasta alcanzar su caso base. El panel de AST muestra la estructura de la expresión, en la que el nodo \texttt{func-exp} queda anidado dentro de la definición y la condición de parada se representa en el subárbol \texttt{if-exp}. El panel de ambiente, a su vez, hace observable la cadena de marcos que generan las llamadas recursivas sucesivas: cada invocación extiende el ambiente con un nuevo marco para el parámetro \texttt{x}, cuyo valor decrece en cada nivel hasta el caso base \texttt{x = 0}. A diferencia del caso anterior, centrado en la asignación destructiva sobre un mismo marco, esta visualización evidencia cómo la recursión produce un encadenamiento de ambientes en el que la función \texttt{f} permanece disponible como valor invocable en cada nivel \cite{Friedman2008EPL}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{Capitulo_5/imagenes/cap-07-eval-cierres.png}
-    \caption{Evaluación de una función recursiva con clausura: la ligadura \texttt{f} en el panel de ambiente refleja una función como valor de primera clase}
+    \caption{Evaluación de una función recursiva: el panel de AST refleja la estructura de la expresión y el panel de ambiente, la cadena de marcos generada por las llamadas recursivas}
     \scriptsize \textbf{Fuente:} Elaboración propia
     \label{fig:eval-cierres}
 \end{figure}
