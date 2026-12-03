@@ -221,7 +221,7 @@
 \textbf{Criterios de aceptación} &
 \begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt,parsep=0pt]
     \item La transformación BNF a archivos Racket se completa en el cliente en menos de 1 segundo para gramáticas de hasta 20 producciones.
-    \item La respuesta de la ruta \texttt{/api/run} para programas de complejidad habitual en la asignatura FLP se recibe en menos de 5 segundos bajo condiciones normales de red.
+    \item La respuesta de la ruta \texttt{/api/run} para programas de complejidad habitual en la asignatura FLP se recibe dentro del límite de 15 segundos bajo condiciones normales de red.
     \item El tiempo máximo de ejecución del subproceso Racket está limitado a 15 segundos; transcurrido ese tiempo, el sistema notifica al usuario y libera los recursos asociados.
     \item No se producen bloqueos del hilo principal del navegador durante la ejecución de la petición al servidor.
 \end{itemize} \\
