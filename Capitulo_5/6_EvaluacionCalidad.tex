@@ -1,4 +1,4 @@
-\section{Evaluación de la calidad del software}
+\section{Evaluación de la calidad y verificación de requisitos no funcionales}
 
 Con el propósito de complementar la verificación funcional presentada en la sección anterior con una valoración de la calidad técnica del código fuente, se realizó un análisis estático del prototipo FLP Viewer mediante SonarCloud. Esta evaluación permite identificar problemas relacionados con confiabilidad, seguridad, mantenibilidad, duplicación de código y cobertura de las pruebas automatizadas, aspectos que no son observables a través de la verificación de requisitos funcionales descrita previamente.
 
@@ -45,3 +45,39 @@ La cobertura obtenida, del 95.1\,\%, indica la proporción del código ejecutabl
 Estos resultados deben interpretarse dentro del alcance del análisis realizado. El hecho de que SonarCloud no reporte errores ni vulnerabilidades en el código analizado no implica que el prototipo esté libre de defectos, sino que el código no presentó, al momento de la evaluación, incidencias frente a las reglas de análisis estático aplicadas por la herramienta. De manera análoga, la cobertura reportada refleja qué proporción del código fue ejercitada por las pruebas existentes, sin constituir por sí sola una medida de la corrección funcional del sistema. En conjunto, los resultados obtenidos constituyen evidencia favorable respecto a la calidad técnica del código del prototipo, particularmente en lo referente a la ausencia de duplicación, la cobertura de pruebas alcanzada y las calificaciones de confiabilidad, seguridad y mantenibilidad, en el contexto de un prototipo de alcance acotado de aproximadamente 4\,100 líneas de código.
 
 \FloatBarrier
+
+\subsection{Verificación de los requisitos no funcionales}
+
+El análisis estático descrito no solo caracteriza la calidad técnica del código, sino que aporta la evidencia de verificación de uno de los requisitos no funcionales especificados en el Capítulo~\ref{cap4}. Para completar esa verificación, la Tabla~\ref{tab:verificacion_rnf} relaciona cada requisito no funcional con el mecanismo mediante el cual se comprobó su cumplimiento y con la evidencia que lo respalda, apoyándose en los resultados presentados en esta sección y en la evaluación con usuarios del Capítulo~\ref{cap6}.
+
+\begin{table}[H]
+\centering
+\caption{Verificación del cumplimiento de los requisitos no funcionales}
+\label{tab:verificacion_rnf}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{
+  >{\centering\arraybackslash}p{1.2cm}
+  >{\raggedright\arraybackslash}p{2.6cm}
+  >{\raggedright\arraybackslash}p{7.8cm}
+  >{\centering\arraybackslash}p{2.2cm}
+}
+\hline
+\textbf{ID} & \textbf{Requisito} & \textbf{Mecanismo de verificación y evidencia} & \textbf{Estado} \\
+\hline
+RNF-01 & Usabilidad & Evaluación con usuarios mediante el cuestionario SUS, con un puntaje promedio de 71.8, superior al umbral de referencia de 68 (Capítulo~\ref{cap6}). & Verificado \\
+RNF-02 & Rendimiento & Ejecución individual sin demoras perceptibles, con un tiempo límite de 15 segundos para los casos anómalos y sin incidencias de rendimiento durante la evaluación. & Verificado en condiciones normales \\
+RNF-03 & Portabilidad & Ejecución en navegadores modernos sin instalación adicional ni autenticación, según el modelo de despliegue de este capítulo. & Verificado \\
+RNF-04 & Mantenibilidad & Análisis estático con SonarCloud: calificación A en mantenibilidad y deuda técnica inferior al 5\,\% (Tabla~\ref{tab:sonarcloud-resultados}). & Verificado \\
+RNF-05 & Escalabilidad & Arquitectura modular con etapas de procesamiento y generadores independientes, que admite nuevos ejemplos y gramáticas sin afectar los componentes existentes (Capítulo~\ref{cap4}). & Verificado \\
+\hline
+\end{tabular}
+\vskip 4pt
+\footnotesize\textit{Fuente: elaboración propia.}
+\end{table}
+
+\FloatBarrier
+
+El cumplimiento de la usabilidad (RNF-01) se sustenta en la evaluación reportada en el Capítulo~\ref{cap6}, cuyo puntaje SUS promedio superó el umbral de referencia establecido en la literatura \cite{bangor2009determining}, si bien la orientación inicial se identificó como el principal aspecto susceptible de mejora. La portabilidad (RNF-03) se satisface por construcción, dado que el prototipo opera en navegadores modernos sin requerir instalación ni autenticación. La mantenibilidad (RNF-04) queda respaldada por el análisis estático presentado en esta sección, en particular por la calificación A y la deuda técnica inferior al 5\,\% sobre un código organizado en módulos independientes. Por último, la escalabilidad (RNF-05) se evidencia en la organización modular de la arquitectura descrita en el Capítulo~\ref{cap4}, que permite incorporar nuevos ejemplos, gramáticas o etapas de procesamiento sin alterar las funcionalidades existentes.
+
+El requisito de rendimiento (RNF-02) se cumple en las condiciones de uso previstas para el prototipo. En escenarios de uso individual, la generación del AST y la evaluación de los programas característicos de la asignatura se resolvieron sin demoras perceptibles durante el desarrollo y las sesiones de evaluación, mientras que el tiempo límite de 15 segundos aplicado al subproceso Racket acota los casos de ejecución anómala. Durante las sesiones de evaluación con 63 estudiantes no se reportaron problemas asociados al tiempo de respuesta, concentrándose las observaciones en la orientación inicial. Este requisito encuentra su límite en los escenarios de alta concurrencia, en los que el tiempo de respuesta se incrementa por la contención de recursos en el servidor; dicha limitación se reconoce de forma explícita y su solución se plantea entre los trabajos futuros (Capítulo~\ref{cap7}).
