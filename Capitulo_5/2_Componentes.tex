@@ -40,7 +40,7 @@ La Figura \ref{fig:modal-gramatica} ilustra el modal de definición de gramátic
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Capitulo_5/imagenes/cap-05-modal-gramatica.png}
+    \includegraphics[width=0.95\textwidth]{Capitulo_5/imagenes/cap-05-modal-gramatica.png}
     \caption{Modal de definición de gramática BNF con vista previa del archivo generado}
     \scriptsize \textbf{Fuente:} Elaboración propia
     \label{fig:modal-gramatica}
@@ -54,7 +54,7 @@ El componente \texttt{Editor\allowbreak Panel} utiliza Monaco Editor \cite{monac
 
 Las Figuras~\ref{fig:interfaz-principal} y~\ref{fig:eval-cierres} documentan dos evaluaciones representativas sobre el ejemplo \textit{Intérprete EOPL (avanzado)}, seleccionadas por su correspondencia directa con los indicadores de logro IL~1.2.6 e IL~1.2.7, identificados en el Capítulo~\ref{cap3} como las fuentes de mayor dificultad conceptual del R.A.2 (Tabla~\ref{tabla:indicadores_logro_prototipo}). Dicho resultado concentra el 50.0\,\% del peso evaluativo de la asignatura, y el 77.8\,\% de los estudiantes encuestados reportó haber tenido dificultades con los conceptos asociados (entornos, estado y secuenciación) mientras cursaban la asignatura (P4, Tabla~\ref{tabla:encuesta_estudiantes}). Las evaluaciones cubren, de forma complementaria, los dos ejes semánticos que el diagnóstico identificó como prioritarios: el estado mutable con iteración, cuya comprensión exige distinguir entre ligadura y asignación destructiva (IL~1.2.7), y la recursión sobre funciones, cuya representación hace visible cómo cada llamada extiende el ambiente con un nuevo marco y mantiene la función definida como valor invocable a lo largo de la cadena (IL~1.2.6) \cite{Friedman2008EPL}.
 
-La Figura \ref{fig:interfaz-principal} evalúa la expresión \texttt{var x = 0 in begin for i from 0 until 10 by 1 do set x = (x + i); x end}, que acumula la suma de 0 a 9 mediante un bucle con asignación destructiva. El panel de ambiente muestra la cadena \texttt{empty-env} $\to$ \texttt{init-env} $\to$ \texttt{x}, donde el marco final refleja el valor de \texttt{x} tras la última iteración del bucle. Este caso documenta que la instrumentación captura correctamente la evolución del estado mutable a lo largo de la ejecución.
+La Figura \ref{fig:interfaz-principal} evalúa la expresión \texttt{var x = 0 in begin for i from 0 until 10 by 1 do set x = (x + i); x end}, que acumula la suma de 0 a 9 mediante un bucle con asignación destructiva. El panel de ambiente muestra la cadena \texttt{empty-env} $\to$ \texttt{init-env} $\to$ \texttt{x} $\to$ \texttt{i}, que se extiende con un nuevo marco de \texttt{i} en cada iteración, mientras que las asignaciones sobre \texttt{x}, señaladas con los marcos de color, actualizan su valor (0, 1, 3, 6, \ldots). Este caso documenta que la instrumentación captura correctamente la evolución del estado mutable.
 
 \begin{figure}[H]
     \centering
@@ -66,12 +66,12 @@ La Figura \ref{fig:interfaz-principal} evalúa la expresión \texttt{var x = 0 i
 
 \FloatBarrier
 
-La Figura \ref{fig:eval-cierres} corresponde a una función recursiva, definida mediante la construcción \texttt{var f = func(x) \{\ldots\}} y aplicada sobre sí misma hasta alcanzar su caso base. El panel de AST muestra la estructura de la expresión, en la que el nodo \texttt{func-exp} queda anidado dentro de la definición y la condición de parada se representa en el subárbol \texttt{if-exp}. El panel de ambiente, a su vez, hace observable la cadena de marcos que generan las llamadas recursivas sucesivas: cada invocación extiende el ambiente con un nuevo marco para el parámetro \texttt{x}, cuyo valor decrece en cada nivel hasta el caso base \texttt{x = 0}. A diferencia del caso anterior, centrado en la asignación destructiva sobre un mismo marco, esta visualización evidencia cómo la recursión produce un encadenamiento de ambientes en el que la función \texttt{f} permanece disponible como valor invocable en cada nivel \cite{Friedman2008EPL}.
+La Figura \ref{fig:eval-cierres} muestra el AST generado para la expresión \texttt{letrec par?(n) = if ==(n,0) then true else (impar? sub1(n)) impar?(n) = if ==(n,0) then false else (par? sub1(n)) in (impar? 7)}, que define dos funciones mutuamente recursivas. El nodo \texttt{letrec-exp} agrupa los nombres de los procedimientos y sus cuerpos, cada uno representado por un subárbol \texttt{if-exp} cuya condición aplica la primitiva \texttt{igual-prim} sobre \texttt{n} y el literal 0. En la rama alternativa, el nodo \texttt{app-exp} invoca a la función complementaria, lo que hace visible en la sintaxis abstracta la referencia cruzada entre ambas definiciones. A diferencia del caso anterior, centrado en la asignación destructiva sobre un mismo marco, esta visualización evidencia cómo \texttt{letrec} mantiene cada función disponible como valor invocable dentro del cuerpo de la otra \cite{Friedman2008EPL}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{Capitulo_5/imagenes/cap-07-eval-cierres.png}
-    \caption{Evaluación de una función recursiva: el panel de AST refleja la estructura de la expresión y el panel de ambiente, la cadena de marcos generada por las llamadas recursivas}
+    \caption{AST de una expresión con funciones mutuamente recursivas definidas mediante \texttt{letrec}}
     \scriptsize \textbf{Fuente:} Elaboración propia
     \label{fig:eval-cierres}
 \end{figure}
