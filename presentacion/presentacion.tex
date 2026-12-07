@@ -88,13 +88,6 @@
  		        \item \justifying \sloppy \textbf{94.5\,\%} considera que recursos adicionales (laboratorios interactivos, herramientas de visualización) habrían mejorado su aprendizaje.
  		    \end{itemize}
  		\end{block}
- 		\vspace{-0.2cm}
- 		\begin{figure}[H]
- 		    \centering
- 		    \includegraphics[width=0.62\linewidth]{imagenes/fig1.png}
- 		    \vspace{-0.2cm}
- 		    \caption{Resultados de la encuesta a estudiantes de FLP (n=36)}
- 		\end{figure}
 	\end{frame}
 
 	\begin{frame}
@@ -139,23 +132,6 @@
 %==================================================================
 	\section{Desarrollo del proyecto}
 %==================================================================
-	\subsection{Diagnóstico de dificultades conceptuales}
-	\begin{frame}
- 		\frametitle{Diagnóstico de dificultades conceptuales}
- 		\small
- 		\begin{block}{Enfoque mixto con triangulación de tres fuentes}
- 		    \vspace{-0.1cm}
- 			\begin{itemize}
- 		        \item \justifying \sloppy \textbf{Encuesta a estudiantes:} 36 respuestas (siete ítems Likert y una pregunta abierta).
- 		        \item \justifying \sloppy \textbf{Encuesta a docentes:} 5 profesores de asignaturas de programación.
- 		        \item \justifying \sloppy \textbf{Microcurrículo:} documento oficial de FLP (750017C), con resultados de aprendizaje (R.A.) e indicadores de logro (IL).
- 		    \end{itemize}
- 		\end{block}
- 		\begin{block}{Resultado}
- 		\justifying \sloppy Selección justificada de los indicadores de logro, ejemplos y mecanismos de visualización priorizados en el diseño.
- 		\end{block}
-	\end{frame}
-
 	\subsection{Marco teórico}
 	\begin{frame}
  		\frametitle{Marco teórico}
@@ -175,6 +151,91 @@
  		        \item \justifying \sloppy \textbf{Carga cognitiva:} el entorno añade carga extrínseca que resta recursos a la comprensión de la semántica.
  		    \end{itemize}
  		\end{block}
+	\end{frame}
+
+	\subsection{Diagnóstico de dificultades conceptuales}
+	\begin{frame}
+ 		\frametitle{Diagnóstico de dificultades conceptuales}
+ 		\small
+ 		\begin{block}{Enfoque mixto con triangulación de tres fuentes}
+ 		    \vspace{-0.1cm}
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy \textbf{Encuesta a estudiantes:} 36 respuestas (siete ítems Likert y una pregunta abierta).
+ 		        \item \justifying \sloppy \textbf{Encuesta a docentes:} 5 profesores de asignaturas de programación.
+ 		        \item \justifying \sloppy \textbf{Microcurrículo:} documento oficial de FLP (750017C), con resultados de aprendizaje (R.A.) e indicadores de logro (IL).
+ 		    \end{itemize}
+ 		\end{block}
+ 		\begin{block}{Resultado}
+ 		\justifying \sloppy Selección justificada de los indicadores de logro, ejemplos y mecanismos de visualización priorizados en el diseño.
+ 		\end{block}
+	\end{frame}
+
+	\subsection{Especificación de requisitos}
+	\begin{frame}
+ 		\frametitle{Especificación de requisitos}
+ 		\begin{block}{\vspace*{-2ex}}
+ 		\justifying \sloppy A partir del diagnóstico de dificultades y de los indicadores de logro de FLP se especificaron:
+ 			\begin{itemize}
+ 		        \item \justifying \sloppy \textbf{Ocho requisitos funcionales} (ISO/IEC/IEEE 29148): definen las capacidades que debe ofrecer el prototipo.
+ 		        \item \justifying \sloppy \textbf{Cinco requisitos no funcionales} (ISO/IEC 25010): establecen las condiciones de calidad del sistema.
+ 		    \end{itemize}
+ 		\end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Requisitos funcionales}
+    \begin{table}[H]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|>{\centering\arraybackslash}m{0.9cm}|>{\raggedright\arraybackslash}m{3.0cm}|>{\raggedright\arraybackslash}m{4.9cm}|>{\centering\arraybackslash}m{1.2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Nombre} & \textbf{Descripción} & \textbf{Prioridad} \\
+        \hline
+        RF-01 & Generación del AST & Genera el AST del programa. & Alta \\
+        \hline
+        RF-02 & Visualización del AST & Renderiza el AST interactivo. & Alta \\
+        \hline
+        RF-03 & Ejecución y evaluación & Invoca el intérprete y muestra el resultado. & Alta \\
+        \hline
+        RF-04 & Representación del ambiente & Muestra los marcos del ambiente. & Alta \\
+        \hline
+        RF-05 & Biblioteca de ejemplos & Ejemplos según los indicadores de logro. & Media \\
+        \hline
+        RF-06 & Validación de sintaxis Racket & Reporta errores léxicos y sintácticos. & Alta \\
+        \hline
+        RF-07 & Visualización del intérprete & Editor con secciones protegidas. & Media \\
+        \hline
+        RF-08 & Plantilla base y exportación & Plantilla editable y descarga en \texttt{.zip}. & Alta \\
+        \hline
+    \end{tabular}
+    \caption{Requisitos funcionales del prototipo (especificación completa en el documento)}
+    \end{table}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Requisitos no funcionales}
+    \begin{table}[H]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|>{\centering\arraybackslash}m{1.0cm}|>{\raggedright\arraybackslash}m{2.4cm}|>{\raggedright\arraybackslash}m{5.5cm}|>{\centering\arraybackslash}m{1.2cm}|}
+        \hline
+        \textbf{ID} & \textbf{Nombre} & \textbf{Descripción} & \textbf{Prioridad} \\
+        \hline
+        RNF-01 & Usabilidad & La interfaz debe poder operarse sin instrucción previa por estudiantes sin experiencia avanzada en compiladores. & Alta \\
+        \hline
+        RNF-02 & Rendimiento & La generación del AST y la evaluación deben completarse en menos de 15 s en condiciones normales. & Alta \\
+        \hline
+        RNF-03 & Portabilidad & Debe ejecutarse en navegadores modernos sin instalación adicional ni autenticación. & Alta \\
+        \hline
+        RNF-04 & Mantenibilidad & Código organizado en módulos independientes, con separación de tipos, lógica y presentación. & Media \\
+        \hline
+        RNF-05 & Escalabilidad & La arquitectura debe permitir añadir ejemplos, gramáticas o características sin afectar lo existente. & Media \\
+        \hline
+    \end{tabular}
+    \caption{Requisitos no funcionales del prototipo (especificación completa en el documento)}
+    \end{table}
 	\end{frame}
 
 	\subsection{Diseño del prototipo}
@@ -200,21 +261,6 @@
 	\end{frame}
 
 	\begin{frame}
- 		\frametitle{Diseño: selección de tecnologías}
- 		\small
- 		\begin{block}{\vspace*{-2ex}}
-    \justifying \sloppy Criterios: curva de aprendizaje, documentación, viabilidad de implementación y compatibilidad.
- 			\begin{itemize}
-    \item \textbf{Next.js, React, TypeScript:} base del cliente y del servidor de aplicación.
-    \item \textbf{Monaco Editor:} editor interactivo con regiones de código protegidas.
-    \item \textbf{Tailwind CSS:} capa de presentación.
-    \item \textbf{Racket (EOPL):} motor de evaluación, el mismo lenguaje de la asignatura.
-    \item \textbf{Docker:} reproducibilidad del entorno de ejecución.
-\end{itemize}
-        \end{block}
-	\end{frame}
-
-	\begin{frame}
  		\frametitle{Diseño: interfaz y estrategias de visualización}
  		\begin{block}{Interfaz multipanel en una sola pantalla}
  		    \vspace{-0.1cm}
@@ -225,11 +271,13 @@
  		        \item \justifying \sloppy \textbf{Consola:} cinco categorías de mensaje diferenciadas por color.
  		    \end{itemize}
  		\end{block}
- 		\vspace{-0.2cm}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Diseño: interfaz y estrategias de visualización}
  		\begin{figure}[H]
  		    \centering
- 		    \includegraphics[width=0.54\textwidth]{imagenes/wireframe-principal.png}
- 		    \vspace{-0.2cm}
+ 		    \includegraphics[height=0.78\textheight]{imagenes/wireframe-principal.png}
  		    \caption{Wireframe de la interfaz principal}
  		\end{figure}
 	\end{frame}
@@ -240,13 +288,6 @@
  		\begin{block}{Prototipo funcional}
  		\justifying \sloppy El prototipo permite definir una gramática en notación BNF, visualizar el AST generado y seguir paso a paso la evolución del ambiente de ejecución, delegando la interpretación en Racket y EOPL.
  		\end{block}
- 		\vspace{-0.2cm}
- 		\begin{figure}[H]
- 		    \centering
- 		    \includegraphics[height=0.52\textheight]{imagenes/cap-01-bienvenida.png}
- 		    \vspace{-0.2cm}
- 		    \caption{Pantalla de bienvenida del prototipo}
- 		\end{figure}
 	\end{frame}
 
 	\begin{frame}
@@ -254,7 +295,6 @@
  		\begin{figure}[H]
  		    \centering
  		    \includegraphics[width=0.82\textwidth]{imagenes/cap-05-modal-gramatica.png}
- 		    \vspace{-0.2cm}
  		    \caption{Modal de definición de gramática en notación BNF}
  		\end{figure}
 	\end{frame}
@@ -289,17 +329,6 @@
  		\end{figure}
 	\end{frame}
 
-	\begin{frame}
- 		\frametitle{Implementación: requisitos y calidad}
- 		\begin{block}{\vspace*{-2ex}}
- 			\begin{itemize}
-    \item \justifying \sloppy Ocho requisitos funcionales (ISO/IEC/IEEE 29148) y cinco no funcionales (ISO/IEC 25010), derivados del diagnóstico y los indicadores de logro.
-    \item \justifying \sloppy Verificación de los requisitos funcionales y no funcionales.
-    \item \justifying \sloppy Evaluación de la calidad del software mediante análisis estático (SonarCloud).
-\end{itemize}
-        \end{block}
-	\end{frame}
-
 %==================================================================
 	\section{Evaluación}
 %==================================================================
@@ -310,7 +339,7 @@
  		    \vspace{-0.1cm}
  			\begin{itemize}
  		        \item \justifying \sloppy \textbf{Usabilidad:} cuestionario estandarizado SUS (10 ítems).
- 		        \item \justifying \sloppy \textbf{Utilidad pedagógica percibida:} cuestionario propio de 8 ítems, uno por indicador de logro.
+ 		        \item \justifying \sloppy \textbf{Utilidad pedagógica percibida:} cuestionario propio de ocho ítems, formulados a partir de los indicadores de logro, con un ítem de control invertido (P8); el análisis se concentra en P1--P7.
  		        \item \justifying \sloppy \textbf{Preguntas abiertas:} análisis temático de las respuestas.
  		    \end{itemize}
  		\end{block}
@@ -455,6 +484,13 @@
 	    \item \justifying \sloppy \textbf{Evaluación del impacto en el aprendizaje:} estudio con medición previa y posterior, y de ser posible un grupo de comparación, para contrastar mejoras en la comprensión.
 	\end{itemize}
 		\end{block}
+	\end{frame}
+
+	\begin{frame}
+ 		\frametitle{Producto académico derivado}
+ 		\begin{block}{Artículo científico}
+ 		\justifying \sloppy A partir de este trabajo de grado se elaboró un artículo científico, postulado a la revista \textit{Tecné, Episteme y Didaxis (TED)} de la Universidad Pedagógica Nacional.
+ 		\end{block}
 	\end{frame}
 
 	\begin{frame}
